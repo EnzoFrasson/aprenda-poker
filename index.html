@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprenda a Jogar Poker</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde-poker: #1a6b3c;
+      --verde-escuro: #0d3d22;
+      --verde-claro: #25a05a;
+      --dourado: #c9a227;
+      --dourado-claro: #f0c040;
+      --vermelho: #b32020;
+      --fundo: #111;
+      --fundo2: #1a1a1a;
+      --fundo3: #222;
+      --texto: #e8e8e8;
+      --texto-muted: #aaa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      font-family: 'Lato', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .navbar-brand {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: linear-gradient(90deg, var(--verde-escuro), #0a2516);
+      border-bottom: 2px solid var(--dourado);
+      padding: 0.75rem 1.5rem;
+    }
+    .navbar-brand {
+      font-size: 1.6rem;
+      color: var(--dourado) !important;
+      font-weight: 700;
+    }
+    .navbar-brand i { margin-right: 8px; }
+    .nav-link {
+      color: var(--texto) !important;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--dourado) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--verde-escuro) 0%, #081e10 60%, #1a0a0a 100%);
+      padding: 80px 0 60px;
+      border-bottom: 2px solid var(--dourado);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      color: var(--dourado);
+      text-shadow: 0 2px 18px #000a;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--texto-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero .badge-naipe {
+      font-size: 2rem;
+      margin: 0 6px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero .badge-naipe:nth-child(2) { animation-delay: 0.5s; }
+    .hero .badge-naipe:nth-child(3) { animation-delay: 1s; }
+    .hero .badge-naipe:nth-child(4) { animation-delay: 1.5s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--dourado);
+      border-left: 5px solid var(--verde-claro);
+      padding-left: 14px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── CARDS ── */
+    .card-poker {
+      background: var(--fundo2);
+      border: 1px solid #2e2e2e;
+      border-radius: 12px;
+      padding: 28px;
+      height: 100%;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card-poker:hover {
+      transform: translateY(-4px);
+      border-color: var(--verde-claro);
+    }
+    .card-poker .icon {
+      font-size: 2.2rem;
+      color: var(--verde-claro);
+      margin-bottom: 12px;
+    }
+    .card-poker h3 {
+      font-size: 1.25rem;
+      color: var(--dourado-claro);
+      margin-bottom: 10px;
+    }
+    .card-poker p {
+      color: var(--texto-muted);
+      font-size: 0.97rem;
+    }
+
+    /* ── IMAGES ── */
+    .img-poker {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      border: 3px solid var(--verde-claro);
+      box-shadow: 0 8px 32px #000a;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ── MÃOS TABLE ── */
+    .tabela-maos {
+      background: var(--fundo2);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #2e2e2e;
+    }
+    .tabela-maos th {
+      background: var(--verde-escuro);
+      color: var(--dourado);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      border: none !important;
+    }
+    .tabela-maos td {
+      color: var(--texto);
+      border-color: #2e2e2e !important;
+      padding: 10px 16px;
+    }
+    .tabela-maos tbody tr:hover {
+      background: #252525;
+    }
+    .badge-rank {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── LISTA MAOS (cards de combinações) ── */
+    .mao-card {
+      background: var(--fundo3);
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s;
+    }
+    .mao-card:hover { background: #2a2a2a; }
+    .mao-rank {
+      font-family: 'Oswald', sans-serif;
+      color: var(--dourado);
+      font-size: 1.1rem;
+      min-width: 26px;
+      text-align: center;
+    }
+    .mao-name {
+      font-weight: 700;
+      color: var(--texto);
+    }
+    .mao-desc { color: var(--texto-muted); font-size: 0.88rem; }
+
+    /* ── POSIÇÕES ── */
+    .pos-badge {
+      background: var(--verde-escuro);
+      border: 1px solid var(--verde-claro);
+      border-radius: 8px;
+      padding: 12px 18px;
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      color: var(--dourado-claro);
+      transition: background 0.2s;
+    }
+    .pos-badge:hover { background: var(--verde-poker); }
+    .pos-badge small { display: block; color: var(--texto-muted); font-family: 'Lato', sans-serif; font-size: 0.8rem; margin-top: 3px; }
+
+    /* ── SECTION DIVIDER ── */
+    .section-sep {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--verde-claro), transparent);
+      margin: 60px 0;
+      border: none;
+    }
+
+    /* ── FORM ── */
+    .form-control, .form-label {
+      color: var(--texto);
+    }
+    .form-control {
+      background: var(--fundo3);
+      border-color: #333;
+      color: var(--texto);
+    }
+    .form-control:focus {
+      background: #2a2a2a;
+      border-color: var(--verde-claro);
+      color: var(--texto);
+      box-shadow: 0 0 0 3px rgba(37,160,90,0.2);
+    }
+    .btn-poker {
+      background: var(--verde-poker);
+      color: #fff;
+      border: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      padding: 10px 36px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-poker:hover {
+      background: var(--verde-claro);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--verde-escuro);
+      border-top: 2px solid var(--dourado);
+      color: var(--texto-muted);
+      padding: 30px 0 20px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    footer a { color: var(--dourado); text-decoration: none; }
+    footer a:hover { color: var(--dourado-claro); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-suit-spade-fill"></i> Aprenda Poker
+      </a>
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menu">
+        <i class="bi bi-list text-warning fs-2"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#como-jogar">Como Jogar</a></li>
+          <li class="nav-item"><a class="nav-link" href="#combinacoes">Combinações</a></li>
+          <li class="nav-item"><a class="nav-link" href="#posicoes">Posições</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="mb-3">
+        <span class="badge-naipe text-danger">♥</span>
+        <span class="badge-naipe">♠</span>
+        <span class="badge-naipe text-danger">♦</span>
+        <span class="badge-naipe">♣</span>
+      </div>
+      <h1 class="fw-bold mb-3">Aprenda a Jogar Poker</h1>
+      <p class="mb-4">
+        Guia completo de Texas Hold'em: regras, combinações, posições e estratégia para você dominar a mesa.
+      </p>
+      <a href="#como-jogar" class="btn btn-warning fw-bold px-4 py-2 me-2" style="font-family:'Oswald',sans-serif;letter-spacing:1px;">
+        Começar a Aprender
+      </a>
+    </div>
+  </section>
+
+  <main class="container py-5">
+
+    <!-- COMO JOGAR -->
+    <section id="como-jogar" class="mb-5">
+      <h2 class="section-title">Como Jogar Texas Hold'em</h2>
+
+      <div class="row g-4 mb-5">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card-poker">
+            <div class="icon"><i class="bi bi-layers-fill"></i></div>
+            <h3>1. Cartas Distribuídas</h3>
+            <p>Cada jogador recebe 2 cartas fechadas (hole cards) exclusivas para si.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card-poker">
+            <div class="icon"><i class="bi bi-cash-coin"></i></div>
+            <h3>2. Rodada de Apostas</h3>
+            <p>Começa a primeira rodada de apostas, onde os jogadores podem chamar, aumentar ou desistir (fold).</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card-poker">
+            <div class="icon"><i class="bi bi-columns-gap"></i></div>
+            <h3>3. Flop, Turn & River</h3>
+            <p>São abertas 3 cartas (flop), depois 1 (turn) e mais 1 (river) — cartas comunitárias usadas por todos.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card-poker">
+            <div class="icon"><i class="bi bi-trophy-fill"></i></div>
+            <h3>4. Showdown</h3>
+            <p>Quem tiver a melhor combinação com as 5 cartas disponíveis leva o pote!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-md-6">
+          <img src="bordo de poker.jpg" alt="Mesa de poker" class="img-poker">
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="text-warning mb-3" style="font-family:'Oswald',sans-serif;">A Mesa e o Fluxo do Jogo</h3>
+          <p>
+            No Texas Hold'em, o objetivo é formar a melhor mão de 5 cartas combinando suas 2 cartas pessoais com as
+            5 cartas comunitárias da mesa. As apostas acontecem em 4 momentos:
+          </p>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Pré-flop</strong> — após receber as 2 cartas</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Flop</strong> — após 3 cartas da mesa</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Turn</strong> — após a 4ª carta</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>River</strong> — após a 5ª carta</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-sep">
+
+    <!-- COMBINAÇÕES -->
+    <section id="combinacoes" class="mb-5">
+      <h2 class="section-title">A Força das Combinações</h2>
+      <p class="text-muted mb-4">Da mais forte para a mais fraca — domine todas as mãos possíveis:</p>
+
+      <div class="row g-3">
+        <!-- Coluna esquerda -->
+        <div class="col-12 col-md-6">
+          <div class="d-flex flex-column gap-3">
+            <div class="mao-card">
+              <span class="mao-rank">1</span>
+              <div>
+                <div class="mao-name">Royal Straight Flush <span class="text-danger">♥</span></div>
+                <div class="mao-desc">A, K, Q, J, 10 do mesmo naipe — a mão mais rara</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">2</span>
+              <div>
+                <div class="mao-name">Straight Flush</div>
+                <div class="mao-desc">Sequência de 5 cartas do mesmo naipe</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">3</span>
+              <div>
+                <div class="mao-name">Quadra</div>
+                <div class="mao-desc">4 cartas do mesmo valor</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">4</span>
+              <div>
+                <div class="mao-name">Full House</div>
+                <div class="mao-desc">Uma trinca + uma dupla</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">5</span>
+              <div>
+                <div class="mao-name">Flush</div>
+                <div class="mao-desc">5 cartas do mesmo naipe (qualquer ordem)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Coluna direita -->
+        <div class="col-12 col-md-6">
+          <div class="d-flex flex-column gap-3">
+            <div class="mao-card">
+              <span class="mao-rank">6</span>
+              <div>
+                <div class="mao-name">Straight (Sequência)</div>
+                <div class="mao-desc">5 cartas em sequência de naipes diferentes</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">7</span>
+              <div>
+                <div class="mao-name">Trinca</div>
+                <div class="mao-desc">3 cartas do mesmo valor</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">8</span>
+              <div>
+                <div class="mao-name">Duas Duplas</div>
+                <div class="mao-desc">Dois pares de cartas iguais</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">9</span>
+              <div>
+                <div class="mao-name">Dupla</div>
+                <div class="mao-desc">Um par de cartas do mesmo valor</div>
+              </div>
+            </div>
+            <div class="mao-card">
+              <span class="mao-rank">10</span>
+              <div>
+                <div class="mao-name">Carta Mais Alta</div>
+                <div class="mao-desc">Sem combinação — vence quem tiver a carta mais alta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-sep">
+
+    <!-- POSIÇÕES -->
+    <section id="posicoes" class="mb-5">
+      <h2 class="section-title">Posições na Mesa</h2>
+
+      <div class="row align-items-center g-4 mb-5">
+        <div class="col-12 col-md-6 order-md-2">
+          <img src="pokerlistings-brasil-quais-sao-as-posicoes-no-poker.jpg" alt="Posições no poker" class="img-poker">
+        </div>
+        <div class="col-12 col-md-6 order-md-1">
+          <p>
+            As posições determinam a ordem de aposta e têm grande impacto estratégico. Quanto mais tarde você age,
+            mais informação você tem sobre os adversários.
+          </p>
+          <ul class="list-unstyled mt-3">
+            <li class="mb-2"><i class="bi bi-star-fill text-warning me-2"></i><strong>BTN (Botão)</strong> — Melhor posição: age por último nas rodadas pós-flop</li>
+            <li class="mb-2"><i class="bi bi-arrow-right-circle-fill text-success me-2"></i><strong>CO / MP</strong> — Posições intermediárias</li>
+            <li class="mb-2"><i class="bi bi-exclamation-circle-fill text-danger me-2"></i><strong>UTG</strong> — Age primeiro no pré-flop: posição mais difícil</li>
+            <li class="mb-2"><i class="bi bi-currency-dollar text-warning me-2"></i><strong>SB / BB</strong> — Apostas obrigatórias que estimulam a ação</li>
+          </ul>
+          <div class="mt-3 p-3 rounded" style="background:var(--fundo3);border-left:4px solid var(--dourado);">
+            <strong class="text-warning">GTO (Game Theory Optimal)</strong>
+            <p class="mb-0 mt-1 text-muted" style="font-size:0.93rem;">
+              O GTO define o <em>range</em> ideal de mãos para cada posição — quanto melhor a posição,
+              mais mãos você deve jogar.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ranking de posições -->
+      <h3 class="text-warning mb-3" style="font-family:'Oswald',sans-serif;font-size:1.3rem;">Ranking das Posições (Melhor → Pior)</h3>
+      <div class="row g-3 mb-5">
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge"><i class="bi bi-star-fill text-warning d-block mb-1"></i>BTN<small>Botão</small></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge">CO<small>Cutoff</small></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge">MP2<small>Mid. Position</small></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge">MP1<small>Mid. Position</small></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge">UTG<small>Under the Gun</small></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-2">
+          <div class="pos-badge" style="border-color:#b32020;">SB / BB<small>Blinds</small></div>
+        </div>
+      </div>
+
+      <!-- Tabela comparativa -->
+      <h3 class="text-warning mb-3" style="font-family:'Oswald',sans-serif;font-size:1.3rem;">Tabela Comparativa</h3>
+      <div class="table-responsive">
+        <table class="table tabela-maos">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Combinação</th>
+              <th>Posição</th>
+              <th>Força</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Royal Flush</td><td>BTN (Botão)</td><td><span class="badge bg-warning text-dark badge-rank">Máxima</span></td></tr>
+            <tr><td>2</td><td>Straight Flush</td><td>CO (Cutoff)</td><td><span class="badge bg-success badge-rank">Ótima</span></td></tr>
+            <tr><td>3</td><td>Quadra</td><td>MP (Middle Position)</td><td><span class="badge bg-primary badge-rank">Boa</span></td></tr>
+            <tr><td>4</td><td>Full House</td><td>UTG (Under the Gun)</td><td><span class="badge bg-secondary badge-rank">Mediana</span></td></tr>
+            <tr><td>5</td><td>Flush</td><td>SB (Small Blind)</td><td><span class="badge bg-danger badge-rank">Ruim</span></td></tr>
+            <tr><td>6</td><td>Straight</td><td>BB (Big Blind)</td><td><span class="badge bg-danger badge-rank">Ruim</span></td></tr>
+            <tr><td>7</td><td>Trinca</td><td>—</td><td>—</td></tr>
+            <tr><td>8</td><td>Dois Pares</td><td>—</td><td>—</td></tr>
+            <tr><td>9</td><td>Um Par</td><td>—</td><td>—</td></tr>
+            <tr><td>10</td><td>Carta Alta</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr class="section-sep">
+
+    <!-- FORMULÁRIO DE CONTATO -->
+    <section id="contato" class="mb-5">
+      <h2 class="section-title">Entre em Contato</h2>
+      <p class="text-muted mb-4">Tem dúvidas sobre o jogo? Envie uma mensagem!</p>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card-poker">
+            <div class="mb-3">
+              <label for="txtnomecompleto" class="form-label fw-bold">Nome Completo</label>
+              <input type="text" class="form-control" id="txtnomecompleto" name="NomeCompleto"
+                     placeholder="Seu nome" required>
+            </div>
+            <div class="mb-3">
+              <label for="txtemail" class="form-label fw-bold">E-mail</label>
+              <input type="email" class="form-control" id="txtemail" name="Email"
+                     placeholder="seu@email.com" required>
+            </div>
+            <div class="mb-4">
+              <label for="txtmensagem" class="form-label fw-bold">Mensagem</label>
+              <textarea class="form-control" id="txtmensagem" name="Mensagem" rows="4"
+                        placeholder="Escreva sua mensagem..." required></textarea>
+            </div>
+            <div class="text-center">
+              <button type="button" class="btn btn-poker">
+                <i class="bi bi-send-fill me-2"></i>Enviar Mensagem
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="mb-2">
+        <span style="font-family:'Oswald',sans-serif;font-size:1.3rem;color:var(--dourado);">
+          <i class="bi bi-suit-spade-fill me-1"></i> Aprenda Poker
+        </span>
+      </div>
+      <p class="mb-1">
+        <i class="bi bi-envelope-fill me-1"></i>
+        <a href="mailto:enzofrasson800@gmail.com">enzofrasson800@gmail.com</a>
+      </p>
+      <p class="mb-0" style="font-size:0.82rem;">&copy; 2025 — Projeto Acadêmico</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
